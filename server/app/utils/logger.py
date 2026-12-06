@@ -19,7 +19,7 @@ def log(level: str, msg: str, ctx:dict | None = None) -> None:
         **(ctx or {}),
     }
 
-    if setting.is_prod:
+    if settings.is_prod:
         sys.stdout.write(json.dumps(entry, ensure_ascii=False) + "\n")
         sys.stdout.flush()
         return  

@@ -1,0 +1,23 @@
+# workmind/docker-compose.yml
+# 只起数据库；Python 后端和前端在宿主机上跑
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: workmind-py-db
+    environment:
+      POSTGRES_USER: workmind
+      POSTGRES_PASSWORD: workmind
+      POSTGRES_DB: workmind
+      TZ: Asia/Shanghai
+    ports:
+      - "5432:5432"
+    volumes:
+      - workmind_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U workmind -d workmind"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  workmind_pgdata:
